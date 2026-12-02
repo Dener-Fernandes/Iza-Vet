@@ -5,6 +5,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import * as Joi from 'joi';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { typeOrmConfigFactory } from './config/database.config';
+import { OwnersModule } from './owners/owners.module';
 
 @Module({
   imports: [
@@ -14,7 +15,7 @@ import { typeOrmConfigFactory } from './config/database.config';
         NODE_ENV: Joi.string()
           .valid('development', 'production', 'test')
           .default('development'),
-        PORT: Joi.number().default(3000),
+        PORT: Joi.number().default(3333),
         DB_HOST: Joi.string().required(),
         DB_PORT: Joi.number().required(),
         DB_USERNAME: Joi.string().required(),
@@ -27,6 +28,7 @@ import { typeOrmConfigFactory } from './config/database.config';
       inject: [ConfigService],
       useFactory: typeOrmConfigFactory,
     }),
+    OwnersModule,
   ],
   controllers: [AppController],
   providers: [AppService],
